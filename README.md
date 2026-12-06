@@ -51,7 +51,6 @@ You can read all the docs in [lara zeus](https://larazeus.com/docs/dynamic-dashb
 ## Quick start
 
 [![starter-kit](https://larazeus.com/images/starter-kit-mini.webp?v=2)](https://github.com/lara-zeus/zeus)
-[![artemis](https://larazeus.com/images/artemis-mini.webp?v=2)](https://github.com/lara-zeus/artemis)
 
 ## Changelog
 
