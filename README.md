@@ -1,5 +1,5 @@
 <p align="center">
-<a href="https://larazeus.com"><img alt="zeus dynamic dashboard" src="https://larazeus.com/images/lara-zeus-dynamic-dashboard.webp" /></a>
+<a href="https://larazeus.com"><img alt="zeus dynamic dashboard" src="https://larazeus.com/images/lara-zeus-dynamic-dashboard.webp?v=1" /></a>
 </p>
 
 <p align="center">
