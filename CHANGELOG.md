@@ -2,6 +2,16 @@
 
 All notable changes to `Dynamic Dashboard` will be documented in this file
 
+## 5.1.1 - 2026-12-09
+
+### What's Changed
+
+* Bump stefanzweifel/changelog-updater-action from 1.12.0 to 1.13.0 by @dependabot[bot] in https://github.com/lara-zeus/dynamic-dashboard/pull/75
+* Bump stefanzweifel/changelog-updater-action from 1.13.0 to 1.13.3 by @dependabot[bot] in https://github.com/lara-zeus/dynamic-dashboard/pull/76
+* chore: remove artemis mentions and update dependencies by @atmonshi in https://github.com/lara-zeus/dynamic-dashboard/pull/77
+
+**Full Changelog**: https://github.com/lara-zeus/dynamic-dashboard/compare/5.1.0...5.1.1
+
 ## 5.0.0 - 2026-04-16
 
 add support for filament 5
@@ -106,6 +116,7 @@ php artisna vendor:publish --tag=zeus-dynamic-dashboard-config
 
 
 
+
 ```
 this will crate the new config file `zeus-dynamic-dashboard.php`, and you can move your configuration from the old file `zeus-rain`
 
@@ -123,6 +134,7 @@ DynamicDashboardPlugin::make()
 
 
 
+
 ```
 3- run the update script, since the namespace has changed, you need to run this command in the production to update the class names
 
@@ -130,6 +142,7 @@ DynamicDashboardPlugin::make()
 
 ```bash
 php artisan dynamic-dashboard:update-class
+
 
 
 
@@ -169,6 +182,7 @@ or republish the config file
 
 ```bash
 php artisan vendor:publish --tag=zeus-dynamic-dashboard-config --force
+
 
 
 
