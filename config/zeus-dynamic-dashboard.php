@@ -8,20 +8,20 @@ return [
     'domain' => null,
 
     /**
-     * set the default path for the blog homepage.
+     * Set the default path prefix for the dynamic dashboard routes.
      */
     'prefix' => 'dynamic-dashboard',
 
     /**
-     * the middleware you want to apply on all the blog routes
-     * for example if you want to make your blog for users only, add the middleware 'auth'.
+     * The middleware to apply to all dynamic dashboard routes.
+     * For example, add 'auth' to restrict access to authenticated users.
      */
     'middleware' => ['web'],
 
     /**
-     * you can overwrite any model and use your own
-     * you can also configure the model per panel in your panel provider using:
-     * ->skyModels([ ... ])
+     * You can override any model with your own.
+     * You can also configure the model per panel in your panel provider using:
+     * ->models([ ... ])
      */
     'models' => [
         'Layout' => Layout::class,
