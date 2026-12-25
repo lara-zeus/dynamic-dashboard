@@ -29,7 +29,7 @@ trait Dash
     {
         return [
             Action::make('edit')
-                ->tooltip('Edit Dashboard')
+                ->tooltip(__('zeus-dynamic-dashboard::dynamic-dashboard.edit_dashboard'))
                 ->icon('heroicon-m-pencil-square')
                 ->iconButton()
                 ->url(fn () => (DynamicDashboardPlugin::getResource('Layout') ?? LayoutResource::class)::getUrl('edit', ['record' => $this->dashLayout->id])),

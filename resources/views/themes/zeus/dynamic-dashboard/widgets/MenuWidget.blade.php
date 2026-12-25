@@ -5,7 +5,7 @@
         @endphp
         @if($nav !== null)
             @if($data['menu_dir'] === 'vertical')
-                <nav class="px-2 flex flex-1 flex-col" aria-label="Sidebar">
+                <nav class="px-2 flex flex-1 flex-col" aria-label="{{ __('zeus-dynamic-dashboard::dynamic-dashboard.sidebar') }}">
                     <ul role="list" class="-mx-2 space-y-1">
                         @foreach($nav as $item)
                             <li>

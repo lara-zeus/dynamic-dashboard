@@ -24,12 +24,12 @@ class MenuWidget implements Widget
     public function form(): Block
     {
         return Block::make('Menu')
-            ->label(__('Menu'))
+            ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.menu'))
             ->schema([
                 Tabs::make('Menu_tabs')
                     ->schema([
                         Tab::make('Menu')
-                            ->label(__('Menu'))
+                            ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.menu'))
                             ->schema([
                                 Select::make('menu_slug')
                                     ->required()
@@ -40,8 +40,8 @@ class MenuWidget implements Widget
                                 Select::make('menu_dir')
                                     ->default('vertical')
                                     ->options([
-                                        'vertical' => __('vertical'),
-                                        'horizontal' => __('horizontal'),
+                                        'vertical' => __('zeus-dynamic-dashboard::dynamic-dashboard.vertical'),
+                                        'horizontal' => __('zeus-dynamic-dashboard::dynamic-dashboard.horizontal'),
                                     ]),
                             ]),
                         $this->defaultOptionsTab(),

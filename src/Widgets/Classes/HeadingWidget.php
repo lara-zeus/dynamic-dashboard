@@ -16,15 +16,15 @@ class HeadingWidget implements Widget
     public function form(): Block
     {
         return Block::make('paragraph')
-            ->label(__('Paragraph'))
+            ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.paragraph'))
             ->schema([
                 Tabs::make('paragraph_tabs')
                     ->schema([
                         Tab::make('paragraph')
-                            ->label(__('Paragraph'))
+                            ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.paragraph'))
                             ->schema([
                                 MarkdownEditor::make('content')
-                                    ->label(__('content'))
+                                    ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.content'))
                                     ->required(),
                             ]),
                         $this->defaultOptionsTab(),

@@ -15,9 +15,9 @@ class EditLayout extends EditRecord
     {
         return [
             Action::make('view')
-                ->label(__('View'))
+                ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.view'))
                 ->icon('heroicon-o-arrow-top-right-on-square')
-                ->tooltip(__('view form'))
+                ->tooltip(__('zeus-dynamic-dashboard::dynamic-dashboard.view_form'))
                 ->color('warning')
                 ->url(fn (Layout $record) => route('landing-page', ['slug' => $record->layout_slug]))
                 ->openUrlInNewTab(),

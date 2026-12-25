@@ -24,12 +24,12 @@ class FaqWidget implements Widget
     public function form(): Block
     {
         return Block::make('Faq')
-            ->label(__('Faq'))
+            ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.faq'))
             ->schema([
                 Tabs::make('Faq_tabs')
                     ->schema([
                         Tab::make('Faq')
-                            ->label(__('Faq'))
+                            ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.faq'))
                             ->schema([
                                 Select::make('faq_cat')
                                     ->required()

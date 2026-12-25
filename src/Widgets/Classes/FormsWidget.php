@@ -23,12 +23,12 @@ class FormsWidget implements Widget
     public function form(): Block
     {
         return Block::make('Forms')
-            ->label(__('Forms'))
+            ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.forms'))
             ->schema([
                 Tabs::make('Forms_tabs')
                     ->schema([
                         Tab::make('Forms')
-                            ->label(__('Forms'))
+                            ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.forms'))
                             ->schema([
                                 Select::make('form_slug')
                                     ->required()

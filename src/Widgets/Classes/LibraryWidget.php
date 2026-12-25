@@ -24,12 +24,12 @@ class LibraryWidget implements Widget
     public function form(): Block
     {
         return Block::make('Library')
-            ->label(__('Library'))
+            ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.library'))
             ->schema([
                 Tabs::make('Library_tabs')
                     ->schema([
                         Tab::make('Library')
-                            ->label(__('Library'))
+                            ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.library'))
                             ->schema([
                                 Select::make('library_slug')
                                     ->required()

@@ -48,10 +48,10 @@ class LayoutResource extends Resource
 
                 $form[] = Fieldset::make('mainComponents')
                     ->columnSpanFull()
-                    ->label(__('Title & Slug'))
+                    ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.title_and_slug'))
                     ->schema([
                         TextInput::make('layout_title')
-                            ->label(__('dashboard title'))
+                            ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.dashboard_title'))
                             ->live(onBlur: true)
                             ->required()
                             ->afterStateUpdated(function (Set $set, $state, string $context) {
@@ -63,7 +63,7 @@ class LayoutResource extends Resource
                             }),
                         TextInput::make('layout_slug')
                             ->required()
-                            ->label(__('slug')),
+                            ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.slug')),
                     ]);
 
                 $columns = DynamicDashboardPlugin::get()->getEnum('Columns')::cases();
@@ -74,7 +74,7 @@ class LayoutResource extends Resource
                         ->collapsed()
                         ->collapsible()
                         ->cloneable()
-                        ->addActionLabel(__('add dashboard'))
+                        ->addActionLabel(__('zeus-dynamic-dashboard::dynamic-dashboard.add_dashboard'))
                         ->blocks(DynamicDashboard::available());
                 }
 
@@ -95,37 +95,37 @@ class LayoutResource extends Resource
                     ->sortable()
                     ->searchable()
                     ->toggleable()
-                    ->label(__('title')),
+                    ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.title')),
                 TextColumn::make('layout_slug')
                     ->sortable()
                     ->searchable()
                     ->toggleable()
-                    ->label(__('slug')),
+                    ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.slug')),
 
                 ToggleColumn::make('is_active')
                     ->toggleable()
-                    ->label(__('is active')),
+                    ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.is_active')),
 
                 TextColumn::make('user.name')
                     ->sortable()
                     ->searchable()
                     ->toggleable()
-                    ->label(__('user')),
+                    ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.user')),
             ])
             ->defaultSort('id', 'desc')
             ->recordActions([
                 ActionGroup::make([
                     EditAction::make('edit')
-                        ->label(__('Edit')),
+                        ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.edit')),
 
                     Action::make('show')
                         ->color('warning')
-                        ->label(__('View Dashboard'))
+                        ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.view_dashboard'))
                         ->icon('heroicon-o-arrow-top-right-on-square')
-                        ->tooltip(__('view Dashboard'))
+                        ->tooltip(__('zeus-dynamic-dashboard::dynamic-dashboard.view_dashboard'))
                         ->url(fn ($record): string => route('landing-page', $record->layout_slug))
                         ->openUrlInNewTab(),
-                    DeleteAction::make('delete')->label(__('Delete')),
+                    DeleteAction::make('delete')->label(__('zeus-dynamic-dashboard::dynamic-dashboard.delete')),
                 ]),
             ]);
     }
@@ -141,17 +141,17 @@ class LayoutResource extends Resource
 
     public static function getLabel(): string
     {
-        return __('Dashboard');
+        return __('zeus-dynamic-dashboard::dynamic-dashboard.dashboard');
     }
 
     public static function getPluralLabel(): string
     {
-        return __('Dashboards');
+        return __('zeus-dynamic-dashboard::dynamic-dashboard.dashboards');
     }
 
     public static function getNavigationLabel(): string
     {
-        return __('Dashboards');
+        return __('zeus-dynamic-dashboard::dynamic-dashboard.dashboards');
     }
 
     public static function getNavigationGroup(): ?string
