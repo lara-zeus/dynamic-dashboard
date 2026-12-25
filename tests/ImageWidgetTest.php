@@ -7,6 +7,7 @@ use LaraZeus\DynamicDashboard\DynamicDashboardPlugin;
 use LaraZeus\DynamicDashboard\Filament\Resources\LayoutResource\Pages\EditLayout;
 use LaraZeus\DynamicDashboard\Models\Layout;
 use LaraZeus\DynamicDashboard\Tests\Fixtures\User;
+use LaraZeus\DynamicDashboard\Widgets\Classes\ImageWidget;
 
 use function Pest\Livewire\livewire;
 
@@ -125,4 +126,29 @@ it('rejects a tampered image widget file path that is not stored on the layout',
     $layout->refresh();
 
     expect($layout->widgets['headerColumn'][0]['data']['url'])->toBe($existingPath);
+});
+
+it('collects image paths from json strings and rejects non-model or invalid widget data', function (): void {
+    $widget = new ImageWidget;
+    $collector = new ReflectionMethod($widget, 'collectOriginalImagePaths');
+
+    $json = json_encode([
+        'headerColumn' => [
+            [
+                'type' => 'image',
+                'data' => ['url' => 'dynamic-dashboard/from-json.png'],
+            ],
+        ],
+    ]);
+
+    expect($collector->invoke($widget, $json))->toBe(['dynamic-dashboard/from-json.png'])
+        ->and($collector->invoke($widget, null))->toBe([]);
+
+    $block = $widget->form();
+    $tabs = $block->getDefaultChildComponents()[0];
+    $tab = $tabs->getDefaultChildComponents()[0];
+    $upload = $tab->getDefaultChildComponents()[0];
+    $upload->container(Filament\Schemas\Schema::make());
+
+    expect($upload->isFilePathAuthorized('dynamic-dashboard/any.png'))->toBeFalse();
 });
