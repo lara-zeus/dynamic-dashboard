@@ -2,11 +2,23 @@
 
 All notable changes to `Dynamic Dashboard` will be documented in this file
 
+## 5.1.2 - 2026-12-25
+
+### What's Changed
+
+* chore: switch dependabot-auto-merge to pull_request trigger by @atmonshi in https://github.com/lara-zeus/dynamic-dashboard/pull/80
+* Bump stefanzweifel/changelog-updater-action from 1.13.3 to 1.13.4 by @dependabot\[bot\] in https://github.com/lara-zeus/dynamic-dashboard/pull/79
+* Bump stefanzweifel/git-auto-commit-action from 7.2.1 to 7.3.1 by @dependabot\[bot\] in https://github.com/lara-zeus/dynamic-dashboard/pull/78
+* Bump shivammathur/setup-php from 2.40.0 to 2.41.0 by @dependabot\[bot\] in https://github.com/lara-zeus/dynamic-dashboard/pull/81
+* Fix ImageWidget file-path tamper validation and migrate translations to PHP by @atmonshi in https://github.com/lara-zeus/dynamic-dashboard/pull/82
+
+**Full Changelog**: https://github.com/lara-zeus/dynamic-dashboard/compare/5.1.1...5.1.2
+
 ## 4.0.4 - 2026-01-19
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot[bot] in https://github.com/lara-zeus/dynamic-dashboard/pull/59
+* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot\[bot\] in https://github.com/lara-zeus/dynamic-dashboard/pull/59
 * fix: update Tabs component import in ZeusWidget.php.stub by @a7medKhalid in https://github.com/lara-zeus/dynamic-dashboard/pull/58
 
 ### New Contributors
@@ -28,8 +40,8 @@ All notable changes to `Dynamic Dashboard` will be documented in this file
 ### What's Changed
 
 * fix config enums by @atmonshi in https://github.com/lara-zeus/dynamic-dashboard/pull/56
-* Bump actions/checkout from 5 to 6 by @dependabot[bot] in https://github.com/lara-zeus/dynamic-dashboard/pull/55
-* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot[bot] in https://github.com/lara-zeus/dynamic-dashboard/pull/54
+* Bump actions/checkout from 5 to 6 by @dependabot\[bot\] in https://github.com/lara-zeus/dynamic-dashboard/pull/55
+* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot\[bot\] in https://github.com/lara-zeus/dynamic-dashboard/pull/54
 
 **Full Changelog**: https://github.com/lara-zeus/dynamic-dashboard/compare/4.0.1...4.0.2
 
@@ -121,7 +133,7 @@ DynamicDashboardPlugin::make()
 3- run the update script, since the namespace has changed, you need to run this command in the production to update the class names
 
 > make sure to backup your database
-
+>
 ```bash
 php artisan dynamic-dashboard:update-class
 
