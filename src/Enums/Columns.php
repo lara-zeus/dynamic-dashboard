@@ -14,7 +14,7 @@ enum Columns: string implements HasLabel
 
     public function getLabel(): string
     {
-        return __(str($this->name)->replace('Column', ''));
+        return __('zeus-dynamic-dashboard::dynamic-dashboard.' . str($this->name)->replace('Column', ''));
     }
 
     public function span(): int
