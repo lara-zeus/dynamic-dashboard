@@ -2,6 +2,14 @@
 
 All notable changes to `Dynamic Dashboard` will be documented in this file
 
+## 5.1.3 - 2026-12-26
+
+### What's Changed
+
+* feat: add Indonesian (id) locale by @atmonshi in https://github.com/lara-zeus/dynamic-dashboard/pull/83
+
+**Full Changelog**: https://github.com/lara-zeus/dynamic-dashboard/compare/5.1.2...5.1.3
+
 ## 5.1.2 - 2026-12-25
 
 ### What's Changed
