@@ -42,6 +42,7 @@ class LibraryWidget implements Widget
                                     ),
                             ]),
                         $this->defaultOptionsTab(),
+                        ...$this->extraWidgetTabs(),
                     ]),
             ]);
     }

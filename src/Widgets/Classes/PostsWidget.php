@@ -59,6 +59,7 @@ class PostsWidget implements Widget
                                 Toggle::make('show_description')->label(__('zeus-dynamic-dashboard::dynamic-dashboard.show_description')),
                             ]),
                         $this->defaultOptionsTab(),
+                        ...$this->extraWidgetTabs(),
                     ]),
             ]);
     }

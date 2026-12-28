@@ -26,6 +26,7 @@ class {{ class }}Widget implements \LaraZeus\DynamicDashboard\Contracts\Widget
                                     ->required(),
                             ]),
                         $this->defaultOptionsTab(),
+                        ...$this->extraWidgetTabs(),
                     ]),
             ]);
     }

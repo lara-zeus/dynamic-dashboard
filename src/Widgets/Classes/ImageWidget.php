@@ -53,6 +53,7 @@ class ImageWidget implements Widget
                             ]),
 
                         $this->defaultOptionsTab(),
+                        ...$this->extraWidgetTabs(),
                     ]),
             ]);
     }
@@ -63,7 +64,7 @@ class ImageWidget implements Widget
     protected function collectOriginalImagePaths(mixed $widgets): array
     {
         if (is_string($widgets)) {
-            $widgets = json_decode($widgets, true);
+            $widgets = json_decode($widgets, true, 512, JSON_THROW_ON_ERROR);
         }
 
         if (! is_array($widgets)) {

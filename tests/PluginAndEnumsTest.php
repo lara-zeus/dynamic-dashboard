@@ -84,7 +84,9 @@ it('exposes facade accessor and merges app and filament widgets', function (): v
 
     expect($accessor)->toBe('dynamic-dashboard');
 
-    $appWidgetsDir = app_path('Zeus/Widgets');
+    $originalAppPath = app()->path();
+    $tempAppPath = sys_get_temp_dir() . '/zeus-dynamic-dashboard-coverage-' . getmypid() . '-' . uniqid();
+    $appWidgetsDir = $tempAppPath . '/Zeus/Widgets';
     File::ensureDirectoryExists($appWidgetsDir);
     $widgetFile = $appWidgetsDir . '/TempCoverageWidget.php';
     File::put($widgetFile, <<<'PHP'
@@ -101,13 +103,20 @@ class TempCoverageWidget implements Widget
 }
 PHP);
 
-    require_once $widgetFile;
+    app()->useAppPath($tempAppPath);
 
-    filament()->getCurrentOrDefaultPanel()->widgets([DummyFilamentWidget::class]);
+    try {
+        if (! class_exists('App\\Zeus\\Widgets\\TempCoverageWidget')) {
+            require_once $widgetFile;
+        }
 
-    $available = DynamicDashboard::available();
+        filament()->getCurrentOrDefaultPanel()->widgets([DummyFilamentWidget::class]);
 
-    expect($available)->toBeArray()->not->toBeEmpty();
+        $available = DynamicDashboard::available();
 
-    File::deleteDirectory(app_path('Zeus'));
+        expect($available)->toBeArray()->not->toBeEmpty();
+    } finally {
+        app()->useAppPath($originalAppPath);
+        File::deleteDirectory($tempAppPath);
+    }
 });

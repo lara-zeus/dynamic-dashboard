@@ -42,6 +42,7 @@ class FaqWidget implements Widget
                                     ),
                             ]),
                         $this->defaultOptionsTab(),
+                        ...$this->extraWidgetTabs(),
                     ]),
             ]);
     }
