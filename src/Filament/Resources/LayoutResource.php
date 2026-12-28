@@ -28,7 +28,10 @@ class LayoutResource extends Resource
 {
     protected static string | BackedEnum | null $navigationIcon = 'heroicon-o-cloud';
 
-    protected static ?int $navigationSort = 20;
+    public static function getNavigationSort(): ?int
+    {
+        return DynamicDashboardPlugin::get()->getNavigationSort(static::class, 20);
+    }
 
     public static function shouldRegisterNavigation(): bool
     {

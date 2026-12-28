@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "dee7f2815304238cf85bbe28a28682fd",
+    "content-hash": "77c673801e37561a800cc6321f3af889",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -2365,21 +2365,21 @@
         },
         {
             "name": "lara-zeus/filament-plugin-tools",
-            "version": "3.1.1",
+            "version": "3.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/lara-zeus/filament-plugin-tools.git",
-                "reference": "bbe448677ab75287f59633dda7e2c7c96897a845"
+                "reference": "cd0344a896fe52e6a6e670ead12a5d72ccba63ff"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/lara-zeus/filament-plugin-tools/zipball/bbe448677ab75287f59633dda7e2c7c96897a845",
-                "reference": "bbe448677ab75287f59633dda7e2c7c96897a845",
+                "url": "https://api.github.com/repos/lara-zeus/filament-plugin-tools/zipball/cd0344a896fe52e6a6e670ead12a5d72ccba63ff",
+                "reference": "cd0344a896fe52e6a6e670ead12a5d72ccba63ff",
                 "shasum": ""
             },
             "require": {
                 "filament/filament": "^5.0",
-                "php": "^8.2"
+                "php": "^8.4"
             },
             "require-dev": {
                 "larastan/larastan": "^3.0",
@@ -2438,8 +2438,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-07T14:18:13+00:00",
-            "published-time": "2026-12-09T01:04:11+00:00"
+            "time": "2026-12-28T19:48:18+00:00",
+            "published-time": "2026-12-28T19:48:46+00:00"
         },
         {
             "name": "lara-zeus/laravel-seo",
@@ -13374,7 +13374,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.1"
+        "php": "^8.4"
     },
     "platform-dev": {},
     "plugin-api-version": "2.11.0"

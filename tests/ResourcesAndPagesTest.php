@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use LaraZeus\DynamicDashboard\DynamicDashboardPlugin;
 use LaraZeus\DynamicDashboard\Filament\Pages\DynamicDashboard as DynamicDashboardPage;
 use LaraZeus\DynamicDashboard\Filament\Resources\LayoutResource;
 use LaraZeus\DynamicDashboard\Filament\Resources\LayoutResource\Pages\CreateLayout;
@@ -100,4 +101,22 @@ it('renders the frontend Layouts livewire component', function (): void {
 
     livewire(Layouts::class)
         ->assertOk();
+});
+
+it('supports customizing navigation sort on LayoutResource', function (): void {
+    $plugin = DynamicDashboardPlugin::get();
+
+    expect(LayoutResource::getNavigationSort())->toBe(20);
+
+    $plugin->navigationSort(5);
+    expect(LayoutResource::getNavigationSort())->toBe(5);
+
+    $plugin->navigationSort([LayoutResource::class => 42]);
+    expect(LayoutResource::getNavigationSort())->toBe(42);
+
+    $plugin->navigationSort(fn (?string $resource): ?int => $resource === LayoutResource::class ? 99 : null);
+    expect(LayoutResource::getNavigationSort())->toBe(99);
+
+    $plugin->navigationSort(null);
+    expect(LayoutResource::getNavigationSort())->toBe(20);
 });
