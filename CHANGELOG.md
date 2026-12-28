@@ -2,6 +2,14 @@
 
 All notable changes to `Dynamic Dashboard` will be documented in this file
 
+## 5.2.1 - 2026-12-28
+
+### What's Changed
+
+* feat: integrate HasNavigationSort into DynamicDashboardPlugin by @atmonshi in https://github.com/lara-zeus/dynamic-dashboard/pull/85
+
+**Full Changelog**: https://github.com/lara-zeus/dynamic-dashboard/compare/5.2.0...5.2.1
+
 ## 5.2.0 - 2026-12-28
 
 ### What's Changed
