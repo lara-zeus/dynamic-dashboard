@@ -22,3 +22,5 @@ the view to be rendered on the frontend
 
 ## Customization
 check out the contract `LaraZeus\DynamicDashboard\Widgets\Widget.php` and see all the available methods.
+
+> Existing custom widgets continue to work unchanged with panel-level `extraWidgetTabs()` and `defaultOptionsTab()` customization. Newly scaffolded widgets include `...$this->extraWidgetTabs()` right after `$this->defaultOptionsTab()`.

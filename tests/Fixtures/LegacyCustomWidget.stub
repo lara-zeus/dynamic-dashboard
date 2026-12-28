@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Zeus\Widgets;
+
+use Filament\Forms\Components\Builder\Block;
+use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Components\Tabs\Tab;
+use LaraZeus\DynamicDashboard\Concerns\InteractWithWidgets;
+use LaraZeus\DynamicDashboard\Contracts\Widget;
+
+class LegacyCustomWidget implements Widget
+{
+    use InteractWithWidgets;
+
+    public function form(): Block
+    {
+        return Block::make('legacy_custom')
+            ->label('Legacy Custom')
+            ->schema([
+                Tabs::make('legacy_custom_tabs')
+                    ->schema([
+                        Tab::make('content')
+                            ->label('Content')
+                            ->schema([
+                                TextInput::make('headline'),
+                            ]),
+                        $this->defaultOptionsTab(),
+                    ]),
+            ]);
+    }
+}

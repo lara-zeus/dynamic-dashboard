@@ -45,6 +45,7 @@ class MenuWidget implements Widget
                                     ]),
                             ]),
                         $this->defaultOptionsTab(),
+                        ...$this->extraWidgetTabs(),
                     ]),
             ]);
     }

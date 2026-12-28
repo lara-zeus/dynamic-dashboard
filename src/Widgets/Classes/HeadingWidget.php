@@ -28,6 +28,7 @@ class HeadingWidget implements Widget
                                     ->required(),
                             ]),
                         $this->defaultOptionsTab(),
+                        ...$this->extraWidgetTabs(),
                     ]),
             ]);
     }

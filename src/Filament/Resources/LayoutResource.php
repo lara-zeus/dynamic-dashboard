@@ -67,8 +67,11 @@ class LayoutResource extends Resource
                     ]);
 
                 $columns = DynamicDashboardPlugin::get()->getEnum('Columns')::cases();
+                $blockPickerColumns = DynamicDashboardPlugin::get()->getBlockPickerColumns();
+                $blockPickerWidth = DynamicDashboardPlugin::get()->getBlockPickerWidth();
+
                 foreach ($columns as $column) {
-                    $widgetsForm[] = Builder::make('widgets.' . $column->value)
+                    $builder = Builder::make('widgets.' . $column->value)
                         ->columnSpan($column->span())
                         ->hiddenLabel()
                         ->collapsed()
@@ -76,6 +79,16 @@ class LayoutResource extends Resource
                         ->cloneable()
                         ->addActionLabel(__('zeus-dynamic-dashboard::dynamic-dashboard.add_dashboard'))
                         ->blocks(DynamicDashboard::available());
+
+                    if ($blockPickerColumns !== null) {
+                        $builder->blockPickerColumns($blockPickerColumns);
+                    }
+
+                    if ($blockPickerWidth !== null) {
+                        $builder->blockPickerWidth($blockPickerWidth);
+                    }
+
+                    $widgetsForm[] = $builder;
                 }
 
                 $form[] = Grid::make()

@@ -38,6 +38,7 @@ class FormsWidget implements Widget
                                     ),
                             ]),
                         $this->defaultOptionsTab(),
+                        ...$this->extraWidgetTabs(),
                     ]),
             ]);
     }
