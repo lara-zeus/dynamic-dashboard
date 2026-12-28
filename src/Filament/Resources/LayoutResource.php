@@ -139,7 +139,7 @@ class LayoutResource extends Resource
                         ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.view_dashboard'))
                         ->icon('heroicon-o-arrow-top-right-on-square')
                         ->tooltip(__('zeus-dynamic-dashboard::dynamic-dashboard.view_dashboard'))
-                        ->url(fn ($record): string => route('landing-page', $record->layout_slug))
+                        ->url(fn ($record): string => route(DynamicDashboardPlugin::get()->getRouteNamePrefix() . 'landing-page', $record->layout_slug))
                         ->openUrlInNewTab(),
                     DeleteAction::make('delete')->label(__('zeus-dynamic-dashboard::dynamic-dashboard.delete')),
                 ]),

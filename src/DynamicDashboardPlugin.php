@@ -13,6 +13,7 @@ use LaraZeus\FilamentPluginTools\Concerns\HasModels;
 use LaraZeus\FilamentPluginTools\Concerns\HasNavigationGroupLabel;
 use LaraZeus\FilamentPluginTools\Concerns\HasNavigationSort;
 use LaraZeus\FilamentPluginTools\Concerns\HasResources;
+use LaraZeus\FilamentPluginTools\Concerns\HasRouteNamePrefix;
 use LaraZeus\FilamentPluginTools\Concerns\HasUploads;
 
 final class DynamicDashboardPlugin implements Plugin
@@ -25,6 +26,7 @@ final class DynamicDashboardPlugin implements Plugin
     use HasNavigationGroupLabel;
     use HasNavigationSort;
     use HasResources;
+    use HasRouteNamePrefix;
     use HasUploads;
 
     protected Closure | string $navigationGroupLabel = 'Dynamic Dashboard';
