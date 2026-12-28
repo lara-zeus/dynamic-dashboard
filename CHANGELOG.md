@@ -2,6 +2,14 @@
 
 All notable changes to `Dynamic Dashboard` will be documented in this file
 
+## 5.2.0 - 2026-12-28
+
+### What's Changed
+
+* feat: widget tabs customization, builder grid picker, Wind contact widget, and hide order field by @atmonshi in https://github.com/lara-zeus/dynamic-dashboard/pull/84
+
+**Full Changelog**: https://github.com/lara-zeus/dynamic-dashboard/compare/5.1.3...5.2.0
+
 ## 5.1.3 - 2026-12-26
 
 ### What's Changed
