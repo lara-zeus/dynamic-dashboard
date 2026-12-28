@@ -2,6 +2,14 @@
 
 All notable changes to `Dynamic Dashboard` will be documented in this file
 
+## 5.2.3 - 2026-12-28
+
+### What's Changed
+
+* fix: respect route name prefix in LayoutResource open actions by @atmonshi in https://github.com/lara-zeus/dynamic-dashboard/pull/87
+
+**Full Changelog**: https://github.com/lara-zeus/dynamic-dashboard/compare/5.2.2...5.2.3
+
 ## 5.2.2 - 2026-12-28
 
 ### What's Changed
