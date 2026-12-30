@@ -11,6 +11,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Facade;
 use LaraZeus\DynamicDashboard\Contracts\Widget;
 use LaraZeus\DynamicDashboard\DynamicDashboardPlugin;
+use LaraZeus\Sky\SkyPlugin;
 use Symfony\Component\Finder\Finder;
 
 class DynamicDashboard extends Facade
@@ -34,6 +35,29 @@ class DynamicDashboard extends Facade
         }
 
         return $classes;
+    }
+
+    public static function skyTags(?string $type = null): Collection
+    {
+        $model = class_exists(SkyPlugin::class) && Filament::hasPlugin('zeus-sky')
+            ? SkyPlugin::get()->getModel('Tag')
+            : config('zeus-sky.models.Tag');
+
+        $tags = once(static function () use ($model): Collection {
+            if (! is_string($model) || ! class_exists($model)) {
+                return collect();
+            }
+
+            return $model::query()
+                ->whereIn('type', ['category', 'faq', 'library'])
+                ->get();
+        });
+
+        if ($type === null) {
+            return $tags;
+        }
+
+        return $tags->where('type', $type)->values();
     }
 
     public static function available(): array

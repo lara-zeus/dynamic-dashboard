@@ -11,6 +11,7 @@ use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use LaraZeus\DynamicDashboard\Concerns\InteractWithWidgets;
 use LaraZeus\DynamicDashboard\Contracts\Widget;
+use LaraZeus\DynamicDashboard\Facades\DynamicDashboard;
 use LaraZeus\Sky\SkyServiceProvider;
 
 class PostsWidget implements Widget
@@ -51,9 +52,9 @@ class PostsWidget implements Widget
                                     ->default('desc'),
 
                                 Select::make('category')
-                                    ->options(config('zeus-sky.models.Tag')::query()
-                                        ->withType('category')
-                                        ->pluck('name', 'id')),
+                                    ->options(static fn (): array => DynamicDashboard::skyTags('category')
+                                        ->pluck('name', 'id')
+                                        ->all()),
 
                                 Toggle::make('show_thumbnail')->label(__('zeus-dynamic-dashboard::dynamic-dashboard.show_thumbnail')),
                                 Toggle::make('show_description')->label(__('zeus-dynamic-dashboard::dynamic-dashboard.show_description')),
@@ -70,7 +71,7 @@ class PostsWidget implements Widget
         $posts = $postModel::query();
 
         if ($data['category'] !== null) {
-            $category = config('zeus-sky.models.Tag')::where('type', 'category')->find($data['category']);
+            $category = static::resolveCategory($data['category']);
             if ($category !== null) {
                 $posts = $category->postsPublished();
             }
@@ -90,5 +91,12 @@ class PostsWidget implements Widget
         return [
             'posts' => $posts->get(),
         ];
+    }
+
+    protected static function resolveCategory(mixed $categoryId): mixed
+    {
+        $tagModel = config('zeus-sky.models.Tag');
+
+        return once(static fn (): mixed => $tagModel::where('type', 'category')->find($categoryId));
     }
 }

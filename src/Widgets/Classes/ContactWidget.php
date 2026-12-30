@@ -36,13 +36,7 @@ class ContactWidget implements Widget
                                 Select::make('department_slug')
                                     ->label(__('zeus-dynamic-dashboard::dynamic-dashboard.department'))
                                     ->options(function (): array {
-                                        if ($this->hasWindPro()) {
-                                            // @phpstan-ignore-next-line
-                                            return WindProPlugin::getModel('Department')::pluck('name', 'slug')->toArray();
-                                        }
-
-                                        // @phpstan-ignore-next-line
-                                        return WindPlugin::get()->getModel('Department')::pluck('name', 'slug')->toArray();
+                                        return static::departmentOptions($this->hasWindPro());
                                     })
                                     ->visible(function (): bool {
                                         if ($this->hasWindPro()) {
@@ -59,6 +53,14 @@ class ContactWidget implements Widget
                         ...$this->extraWidgetTabs(),
                     ]),
             ]);
+    }
+
+    protected static function departmentOptions(bool $useWindPro): array
+    {
+        // @phpstan-ignore-next-line
+        $model = $useWindPro ? WindProPlugin::getModel('Department') : WindPlugin::get()->getModel('Department');
+
+        return once(static fn (): array => $model::pluck('name', 'slug')->toArray());
     }
 
     protected function hasWindPro(): bool

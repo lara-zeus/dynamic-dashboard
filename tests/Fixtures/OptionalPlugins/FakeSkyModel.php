@@ -21,6 +21,11 @@ class FakeSkyModel
         return new self;
     }
 
+    public function whereIn(string $column, array $values): self
+    {
+        return $this;
+    }
+
     public function get(): Collection
     {
         return collect([

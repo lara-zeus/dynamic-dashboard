@@ -33,10 +33,7 @@ class MenuWidget implements Widget
                             ->schema([
                                 Select::make('menu_slug')
                                     ->required()
-                                    ->options(
-                                        // @phpstan-ignore-next-line
-                                        SkyPlugin::get()->getModel('Navigation')::pluck('name', 'handle')
-                                    ),
+                                    ->options(static fn (): array => static::menuOptions()),
                                 Select::make('menu_dir')
                                     ->default('vertical')
                                     ->options([
@@ -53,7 +50,22 @@ class MenuWidget implements Widget
     public function viewData(array $data): array
     {
         return [
-            'menu' => ($data['menu_slug'] !== null) ? config('zeus-sky.models.Navigation')::fromHandle($data['menu_slug']) : null,
+            'menu' => ($data['menu_slug'] !== null) ? static::resolveMenu($data['menu_slug']) : null,
         ];
+    }
+
+    protected static function menuOptions(): array
+    {
+        // @phpstan-ignore-next-line
+        $model = SkyPlugin::get()->getModel('Navigation');
+
+        return once(static fn (): array => $model::pluck('name', 'handle')->all());
+    }
+
+    protected static function resolveMenu(string $menuSlug): mixed
+    {
+        $model = config('zeus-sky.models.Navigation');
+
+        return once(static fn (): mixed => $model::fromHandle($menuSlug));
     }
 }
