@@ -9,7 +9,7 @@ use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use LaraZeus\DynamicDashboard\Concerns\InteractWithWidgets;
 use LaraZeus\DynamicDashboard\Contracts\Widget;
-use LaraZeus\Sky\SkyPlugin;
+use LaraZeus\DynamicDashboard\Facades\DynamicDashboard;
 use LaraZeus\Sky\SkyServiceProvider;
 
 class LibraryWidget implements Widget
@@ -33,13 +33,9 @@ class LibraryWidget implements Widget
                             ->schema([
                                 Select::make('library_slug')
                                     ->required()
-                                    ->options(
-                                        // @phpstan-ignore-next-line
-                                        SkyPlugin::get()->getModel('Tag')::query()
-                                            ->where('type', 'library')
-                                            ->get()
-                                            ->pluck('name', 'slug')
-                                    ),
+                                    ->options(static fn (): array => DynamicDashboard::skyTags('library')
+                                        ->pluck('name', 'slug')
+                                        ->all()),
                             ]),
                         $this->defaultOptionsTab(),
                         ...$this->extraWidgetTabs(),

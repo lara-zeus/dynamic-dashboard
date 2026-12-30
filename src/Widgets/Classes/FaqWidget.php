@@ -9,7 +9,7 @@ use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use LaraZeus\DynamicDashboard\Concerns\InteractWithWidgets;
 use LaraZeus\DynamicDashboard\Contracts\Widget;
-use LaraZeus\Sky\SkyPlugin;
+use LaraZeus\DynamicDashboard\Facades\DynamicDashboard;
 use LaraZeus\Sky\SkyServiceProvider;
 
 class FaqWidget implements Widget
@@ -33,13 +33,9 @@ class FaqWidget implements Widget
                             ->schema([
                                 Select::make('faq_cat')
                                     ->required()
-                                    ->options(
-                                        // @phpstan-ignore-next-line
-                                        SkyPlugin::get()->getModel('Tag')::query()
-                                            ->where('type', 'faq')
-                                            ->get()
-                                            ->pluck('name', 'slug')
-                                    ),
+                                    ->options(static fn (): array => DynamicDashboard::skyTags('faq')
+                                        ->pluck('name', 'slug')
+                                        ->all()),
                             ]),
                         $this->defaultOptionsTab(),
                         ...$this->extraWidgetTabs(),

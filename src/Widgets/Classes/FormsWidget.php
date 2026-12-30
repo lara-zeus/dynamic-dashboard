@@ -32,14 +32,19 @@ class FormsWidget implements Widget
                             ->schema([
                                 Select::make('form_slug')
                                     ->required()
-                                    ->options(
-                                        // @phpstan-ignore-next-line
-                                        BoltPlugin::getModel('Form')::pluck('name', 'slug')
-                                    ),
+                                    ->options(static fn (): array => static::formOptions()),
                             ]),
                         $this->defaultOptionsTab(),
                         ...$this->extraWidgetTabs(),
                     ]),
             ]);
+    }
+
+    protected static function formOptions(): array
+    {
+        // @phpstan-ignore-next-line
+        $model = BoltPlugin::getModel('Form');
+
+        return once(static fn (): array => $model::pluck('name', 'slug')->all());
     }
 }

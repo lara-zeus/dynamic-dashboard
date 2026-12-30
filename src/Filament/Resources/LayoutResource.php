@@ -8,6 +8,7 @@ use Filament\Actions\ActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Builder;
+use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Fieldset;
@@ -72,8 +73,14 @@ class LayoutResource extends Resource
                 $columns = DynamicDashboardPlugin::get()->getEnum('Columns')::cases();
                 $blockPickerColumns = DynamicDashboardPlugin::get()->getBlockPickerColumns();
                 $blockPickerWidth = DynamicDashboardPlugin::get()->getBlockPickerWidth();
+                $blocks = DynamicDashboard::available();
 
                 foreach ($columns as $column) {
+                    $columnBlocks = array_map(
+                        fn (Block $block): Block => $block->getClone(),
+                        $blocks,
+                    );
+
                     $builder = Builder::make('widgets.' . $column->value)
                         ->columnSpan($column->span())
                         ->hiddenLabel()
@@ -81,7 +88,7 @@ class LayoutResource extends Resource
                         ->collapsible()
                         ->cloneable()
                         ->addActionLabel(__('zeus-dynamic-dashboard::dynamic-dashboard.add_dashboard'))
-                        ->blocks(DynamicDashboard::available());
+                        ->blocks($columnBlocks);
 
                     if ($blockPickerColumns !== null) {
                         $builder->blockPickerColumns($blockPickerColumns);

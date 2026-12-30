@@ -13,6 +13,7 @@ use Filament\Schemas\SchemasServiceProvider;
 use Filament\Support\SupportServiceProvider;
 use Filament\Tables\TablesServiceProvider;
 use Filament\Widgets\WidgetsServiceProvider;
+use Illuminate\Support\Once;
 use LaraZeus\Core\CoreServiceProvider;
 use LaraZeus\DynamicDashboard\DynamicDashboardServiceProvider;
 use LaraZeus\SpatieTranslatable\SpatieTranslatableServiceProvider;
@@ -25,6 +26,8 @@ class TestCase extends Orchestra
     protected function setUp(): void
     {
         parent::setUp();
+
+        Once::flush();
     }
 
     protected function getPackageProviders($app)
