@@ -2,6 +2,14 @@
 
 All notable changes to `Dynamic Dashboard` will be documented in this file
 
+## 5.2.4 - 2026-12-30
+
+### What's Changed
+
+* fix: avoid duplicate viewData() call and eager-load post media by @atmonshi in https://github.com/lara-zeus/dynamic-dashboard/pull/88
+
+**Full Changelog**: https://github.com/lara-zeus/dynamic-dashboard/compare/5.2.3...5.2.4
+
 ## 5.2.3 - 2026-12-28
 
 ### What's Changed
