@@ -9,6 +9,7 @@ use LaraZeus\DynamicDashboard\DynamicDashboardPlugin;
 use LaraZeus\DynamicDashboard\Enums\Columns;
 use LaraZeus\DynamicDashboard\Facades\DynamicDashboard;
 use LaraZeus\DynamicDashboard\Models\Layout;
+use LaraZeus\DynamicDashboard\Tests\Fixtures\CountingViewDataWidget;
 use LaraZeus\DynamicDashboard\Tests\Fixtures\DummyFilamentWidget;
 use LaraZeus\DynamicDashboard\Tests\Fixtures\DummyWidget;
 use LaraZeus\DynamicDashboard\Tests\Fixtures\User;
@@ -76,6 +77,16 @@ it('renders and builds forms with InteractWithWidgets', function (): void {
     ]);
 
     expect($rendered)->toBeString();
+});
+
+it('calls viewData only once when rendering a widget', function (): void {
+    $widget = new CountingViewDataWidget;
+
+    $widget->renderWidget([
+        'widget' => DummyFilamentWidget::class,
+    ]);
+
+    expect($widget->viewDataCalls)->toBe(1);
 });
 
 it('exposes facade accessor and merges app and filament widgets', function (): void {

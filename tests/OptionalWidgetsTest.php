@@ -6,6 +6,7 @@ use Filament\Panel;
 use Filament\Schemas\Components\Tabs;
 use LaraZeus\DynamicDashboard\DynamicDashboardPlugin;
 use LaraZeus\DynamicDashboard\Tests\Fixtures\OptionalPlugins\FakeSkyModel;
+use LaraZeus\DynamicDashboard\Tests\Fixtures\OptionalPlugins\FakeSkyPostWithMediaModel;
 use LaraZeus\DynamicDashboard\Widgets\Classes\ContactWidget;
 use LaraZeus\DynamicDashboard\Widgets\Classes\FaqWidget;
 use LaraZeus\DynamicDashboard\Widgets\Classes\FormsWidget;
@@ -156,4 +157,53 @@ it('supports FormsWidget when Bolt service provider is present', function (): vo
 
     expect($formsWidget->enabled())->toBeTrue()
         ->and($formsWidget->form()->getName())->toBe('Forms');
+});
+
+it('eager-loads media in PostsWidget when the Post model defines a media relationship', function (): void {
+    FakeSkyPostWithMediaModel::$eagerLoaded = [];
+
+    config()->set('zeus-sky.models', [
+        'Post' => FakeSkyPostWithMediaModel::class,
+        'Tag' => FakeSkyPostWithMediaModel::class,
+    ]);
+
+    $postsWidget = new PostsWidget;
+
+    $postsWidget->viewData([
+        'category' => null,
+        'limit' => 5,
+        'orderBy' => 'id',
+        'orderDir' => 'desc',
+    ]);
+
+    expect(FakeSkyPostWithMediaModel::$eagerLoaded)->toBe(['media']);
+
+    FakeSkyPostWithMediaModel::$eagerLoaded = [];
+
+    $postsWidget->viewData([
+        'category' => 1,
+        'limit' => 5,
+        'orderBy' => 'id',
+        'orderDir' => 'desc',
+    ]);
+
+    expect(FakeSkyPostWithMediaModel::$eagerLoaded)->toBe(['media']);
+});
+
+it('does not break PostsWidget when the Post model has no media relationship', function (): void {
+    config()->set('zeus-sky.models', [
+        'Post' => FakeSkyModel::class,
+        'Tag' => FakeSkyModel::class,
+    ]);
+
+    $postsWidget = new PostsWidget;
+
+    $result = $postsWidget->viewData([
+        'category' => null,
+        'limit' => 5,
+        'orderBy' => 'id',
+        'orderDir' => 'desc',
+    ]);
+
+    expect($result['posts'])->toHaveCount(1);
 });

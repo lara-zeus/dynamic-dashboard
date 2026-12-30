@@ -36,7 +36,7 @@ trait InteractWithWidgets
         $data = array_merge($data, $this->viewData($data));
 
         return view($view)
-            ->with('data', array_merge($data, $this->viewData($data)))
+            ->with('data', $data)
             ->render();
     }
 
