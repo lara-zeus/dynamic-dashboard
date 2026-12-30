@@ -2,6 +2,14 @@
 
 All notable changes to `Dynamic Dashboard` will be documented in this file
 
+## 5.2.5 - 2026-12-30
+
+### What's Changed
+
+* perf: deduplicate widget queries with once() and lazy options by @atmonshi in https://github.com/lara-zeus/dynamic-dashboard/pull/89
+
+**Full Changelog**: https://github.com/lara-zeus/dynamic-dashboard/compare/5.2.4...5.2.5
+
 ## 5.2.4 - 2026-12-30
 
 ### What's Changed
