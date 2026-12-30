@@ -66,13 +66,18 @@ class PostsWidget implements Widget
 
     public function viewData(array $data): array
     {
-        $posts = config('zeus-sky.models.Post')::query();
+        $postModel = config('zeus-sky.models.Post');
+        $posts = $postModel::query();
 
         if ($data['category'] !== null) {
             $category = config('zeus-sky.models.Tag')::where('type', 'category')->find($data['category']);
             if ($category !== null) {
                 $posts = $category->postsPublished();
             }
+        }
+
+        if (is_string($postModel) && method_exists($postModel, 'media')) {
+            $posts = $posts->with('media');
         }
 
         $posts->when($data['limit'], function ($q) use ($data) {
